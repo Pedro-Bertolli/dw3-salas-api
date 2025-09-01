@@ -1,0 +1,35 @@
+
+services:
+  postgres:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dwuser
+      POSTGRES_PASSWORD: senha123
+      POSTGRES_DB: dw3db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  app:
+    build: .
+    container_name: dw3-api
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+    environment:
+      - PGUSER=dwuser
+      - PGPASSWORD=senha123
+      - PGHOST=postgres
+      - PGPORT=5432
+      - PGDATABASE=dw3db
+      - PORT=3000
+    volumes:
+      - .:/usr/src/app
+    command: ["node", "server.js"]
+
+volumes:
+  pgdata:

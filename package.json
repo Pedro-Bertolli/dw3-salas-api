@@ -1,0 +1,15 @@
+{
+  "name": "dw3-salas-api",
+  "version": "1.0.0",
+  "description": "API DW3 - Salas de Aula (Node http + pg + Postgres via Docker Compose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "pg": "^8.16.3"
+  }
+}
